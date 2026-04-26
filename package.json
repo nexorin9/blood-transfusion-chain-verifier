@@ -1,0 +1,36 @@
+{
+  "name": "blood-transfusion-chain-verifier",
+  "version": "1.0.0",
+  "description": "输血闭环五签验证链回放系统 — 将输血「三查八对」五签验证节点建模为链式回放，从 HIS 计费、护理、输血科三方记录还原验证轨迹，检测缺失节点并生成溯源说明。",
+  "main": "index.js",
+  "bin": {
+    "blood-transfusion-verifier": "./src/cli.ts"
+  },
+  "scripts": {
+    "start": "ts-node src/cli.ts",
+    "verify": "ts-node src/cli.ts",
+    "interactive": "ts-node src/cliInteractive.ts",
+    "test": "jest"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/inquirer": "^9.0.9",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^25.6.0",
+    "chalk": "^5.6.2",
+    "commander": "^14.0.3",
+    "jest": "^30.3.0",
+    "jison": "^0.4.18",
+    "json2csv": "^6.0.0-alpha.2",
+    "ts-jest": "^29.4.9",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3",
+    "xlsx": "^0.18.5"
+  },
+  "dependencies": {
+    "inquirer": "^13.4.1"
+  }
+}

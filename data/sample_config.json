@@ -1,0 +1,74 @@
+{
+  "version": "1.0",
+  "nodes": [
+    {
+      "nodeId": "ORDER",
+      "nodeName": "医嘱下达",
+      "nodeType": "ORDER",
+      "required": true,
+      "dataSource": "HIS",
+      "description": "医生下达输血医嘱，包含血型、血液品种、输血量等信息",
+      "timeConstraint": {
+        "minIntervalMinutes": 0,
+        "maxIntervalMinutes": 0
+      }
+    },
+    {
+      "nodeId": "PRE_TRANSFUSION",
+      "nodeName": "输血前准备",
+      "nodeType": "PRE_TRANSFUSION",
+      "required": true,
+      "dataSource": "BLOOD_BANK",
+      "description": "输血科配血完成，血液发放给病房",
+      "timeConstraint": {
+        "minIntervalMinutes": 0,
+        "maxIntervalMinutes": 120
+      }
+    },
+    {
+      "nodeId": "VERIFY",
+      "nodeName": "输血前核对",
+      "nodeType": "VERIFY",
+      "required": true,
+      "dataSource": "NURSING",
+      "description": "护理人员进行输血前三查八对核对，确认患者身份、血液信息",
+      "timeConstraint": {
+        "minIntervalMinutes": 0,
+        "maxIntervalMinutes": 60
+      }
+    },
+    {
+      "nodeId": "DURING_TRANSFUSION",
+      "nodeName": "输血中巡视",
+      "nodeType": "DURING_TRANSFUSION",
+      "required": true,
+      "dataSource": "NURSING",
+      "description": "输血过程中护理人员定期巡视，记录输血反应",
+      "timeConstraint": {
+        "minIntervalMinutes": 15,
+        "maxIntervalMinutes": 60
+      }
+    },
+    {
+      "nodeId": "POST_TRANSFUSION",
+      "nodeName": "输血后记录",
+      "nodeType": "POST_TRANSFUSION",
+      "required": true,
+      "dataSource": "NURSING",
+      "description": "输血完成后记录输血结果、患者反应，填写输血记录单",
+      "timeConstraint": {
+        "minIntervalMinutes": 0,
+        "maxIntervalMinutes": 120
+      }
+    }
+  ],
+  "timeConstraints": {
+    "maxTotalMinutes": 240,
+    "nodeIntervals": {
+      "ORDER-PRE_TRANSFUSION": { "min": 0, "max": 120 },
+      "PRE_TRANSFUSION-VERIFY": { "min": 0, "max": 60 },
+      "VERIFY-DURING_TRANSFUSION": { "min": 15, "max": 60 },
+      "DURING_TRANSFUSION-POST_TRANSFUSION": { "min": 0, "max": 120 }
+    }
+  }
+}
